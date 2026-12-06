@@ -1,5 +1,7 @@
 # Marketing_Capstone
 ISM2411 Marketing Capstone
+
+[![Marketing Campaign Analysis](https://img.youtube.com/vi/ayB0ooIkm50/0.jpg)](https://www.youtube.com/watch?v=ayB0ooIkm50)
 ## How to run it
 
 1. Download the repository and open the Marketing_Capstone folder.
@@ -11,4 +13,4 @@ ISM2411 Marketing Capstone
 
 ChatGPT was used to assist with Python coding (teaching me how to do a lot of it), debugging, data cleaning, data analysis, aiding with putting together the report, and video presentation preparation.
 
-[![Marketing Campaign Analysis](https://img.youtube.com/vi/ayB0ooIkm50/0.jpg)](https://www.youtube.com/watch?v=ayB0ooIkm50)
+
