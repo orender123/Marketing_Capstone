@@ -7,15 +7,22 @@ import matplotlib.pyplot as plt
 #debugging, data cleaning, 
 #analysis, report organization, and presentation preparation.
 
+#Business Questions:
+#1. Which marketing channel has the highest click-through rate?
+#2. Which campaign type generates the highest return on ad spend?
+#3. Which region generates the most revenue?
+
 #marketing data cleaned
 
 
-# pull up the original dataset
+# 1. load 
+# load the original marketing dataset
 df = pd.read_csv("data/capstone_marketing.csv")
 
 print("ORIGINAL DATASET")
 print("Shape:", df.shape)
 
+# 2. clean
 # keep track of cleaning results
 print("\n--- STARTING DATA QUALITY CHECKS ---")
 
@@ -37,6 +44,7 @@ channel_mapping = {
     "social media": "Social Media",
     "socail media": "Social Media",
     "paid search": "Paid Search",
+    "paid serch": "Paid Search",
     "email": "Email",
     "display": "Display",
     "influencer": "Influencer",
@@ -184,18 +192,24 @@ print(df["Campaign Type"].value_counts(dropna=False))
 print("\nFinal region categories:")
 print(df["Region"].value_counts(dropna=False))
 
-# 11. save the cleaned version
-df.to_csv("data/capstone_marketing_cleaned.csv", index=False)
 
-print("\nCleaned dataset saved to:")
-print("data/capstone_marketing_cleaned.csv")
 df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")
+
+
+# 3. DERIVED COLUMNS
+# Calculate monthly and quarterly periods from the campaign date
+df["month"] = df["date"].dt.month
+df["quarter"] = df["date"].dt.quarter
+
+# 4. DESCRIPTIVE SUMMARY
+print("\nDescriptive statistics:")
+print(df.describe())
 
 # BUSINESS QUESTIONS AND CHARTS 
 
 os.makedirs("charts", exist_ok=True)
 
-# BUSINESS QUESTION 1:
+# 5. BUSINESS QUESTION 1:
 # Which marketing channel has the highest click-through rate?
 
 channel_stats = df.groupby("channel").agg(
@@ -222,7 +236,7 @@ plt.show()
 # at turning impressions into clicks.
 
 
-# BUSINESS QUESTION 2:
+# 6. BUSINESS QUESTION 2:
 # Which campaign type generates the highest return on ad spend?
 
 campaign_stats = df.groupby("campaign_type").agg(
@@ -249,7 +263,7 @@ plt.show()
 # the most revenue per dollar spent.
 
 
-# BUSINESS QUESTION 3:
+# 7. BUSINESS QUESTION 3:
 # Which region generates the most revenue?
 
 region_revenue = df.groupby("region")["revenue"].sum()
@@ -268,3 +282,9 @@ plt.show()
 
 # Finding: The region with the highest total revenue is the
 # strongest revenue-generating region.
+
+# 8. SAVE CLEAN DATA
+df.to_csv("data/capstone_marketing_cleaned.csv", index=False)
+
+print("\nCleaned dataset saved to:")
+print("data/capstone_marketing_cleaned.csv")
