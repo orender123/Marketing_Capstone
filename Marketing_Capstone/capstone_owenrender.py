@@ -211,7 +211,7 @@ os.makedirs("charts", exist_ok=True)
 
 # 5. BUSINESS QUESTION 1:
 # Which marketing channel has the highest click-through rate?
-
+# Paid Search had the highest CTR at 4.01%.
 channel_stats = df.groupby("channel").agg(
     clicks=("clicks", "sum"),
     impressions=("impressions", "sum")
@@ -238,6 +238,7 @@ plt.show()
 
 # 6. BUSINESS QUESTION 2:
 # Which campaign type generates the highest return on ad spend?
+# Retargeting generated $2.34 in revenue for every $1 spent.
 
 campaign_stats = df.groupby("campaign_type").agg(
     revenue=("revenue", "sum"),
@@ -265,6 +266,7 @@ plt.show()
 
 # 7. BUSINESS QUESTION 3:
 # Which region generates the most revenue?
+# The Southeast generated the most revenue at $8,419,562.96.
 
 region_revenue = df.groupby("region")["revenue"].sum()
 region_revenue = region_revenue.sort_values()
